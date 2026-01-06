@@ -254,6 +254,8 @@ spring.h2.console.path=/h2-console
 
 - Passwords are hashed using BCrypt
 - JWT tokens expire after 24 hours (configurable)
+- JWT secret key can be configured via environment variable `APP_JWT_SECRET` (recommended for production)
+- Input validation on all API endpoints using Bean Validation (JSR-380)
 - Endpoints under `/api/auth/**`, `/actuator/**`, and `/h2-console/**` are publicly accessible
 - All other `/api/**` endpoints require authentication
 

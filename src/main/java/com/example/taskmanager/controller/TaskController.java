@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,7 +21,7 @@ public class TaskController {
     private TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<TaskDto> createTask(@RequestBody CreateTaskRequest request, Authentication authentication) {
+    public ResponseEntity<TaskDto> createTask(@Valid @RequestBody CreateTaskRequest request, Authentication authentication) {
         TaskDto task = taskService.createTask(request, authentication.getName());
         return ResponseEntity.status(HttpStatus.CREATED).body(task);
     }
@@ -38,7 +39,7 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TaskDto> updateTask(@PathVariable UUID id, @RequestBody CreateTaskRequest request, Authentication authentication) {
+    public ResponseEntity<TaskDto> updateTask(@PathVariable UUID id, @Valid @RequestBody CreateTaskRequest request, Authentication authentication) {
         TaskDto task = taskService.updateTask(id, request, authentication.getName());
         return ResponseEntity.ok(task);
     }
