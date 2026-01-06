@@ -3,6 +3,8 @@ package com.example.taskmanager.startup;
 import com.example.taskmanager.domain.Role;
 import com.example.taskmanager.domain.User;
 import com.example.taskmanager.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -13,6 +15,8 @@ import java.util.Set;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
+
+    private static final Logger logger = LoggerFactory.getLogger(DataSeeder.class);
 
     @Autowired
     private UserRepository userRepository;
@@ -32,7 +36,7 @@ public class DataSeeder implements CommandLineRunner {
             admin.setRoles(roles);
             
             userRepository.save(admin);
-            System.out.println("Admin user created successfully");
+            logger.info("Admin user created successfully");
         }
     }
 }

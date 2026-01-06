@@ -51,12 +51,8 @@ public class TaskServiceImpl implements TaskService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + username));
 
-        Task task = taskRepository.findById(id)
+        Task task = taskRepository.findByIdAndUser(id, user)
                 .orElseThrow(() -> new EntityNotFoundException("Task not found: " + id));
-
-        if (!task.getUser().getId().equals(user.getId())) {
-            throw new EntityNotFoundException("Task not found: " + id);
-        }
 
         return taskMapper.toDto(task);
     }
@@ -77,12 +73,8 @@ public class TaskServiceImpl implements TaskService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + username));
 
-        Task task = taskRepository.findById(id)
+        Task task = taskRepository.findByIdAndUser(id, user)
                 .orElseThrow(() -> new EntityNotFoundException("Task not found: " + id));
-
-        if (!task.getUser().getId().equals(user.getId())) {
-            throw new EntityNotFoundException("Task not found: " + id);
-        }
 
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
@@ -98,12 +90,8 @@ public class TaskServiceImpl implements TaskService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + username));
 
-        Task task = taskRepository.findById(id)
+        Task task = taskRepository.findByIdAndUser(id, user)
                 .orElseThrow(() -> new EntityNotFoundException("Task not found: " + id));
-
-        if (!task.getUser().getId().equals(user.getId())) {
-            throw new EntityNotFoundException("Task not found: " + id);
-        }
 
         taskRepository.delete(task);
     }

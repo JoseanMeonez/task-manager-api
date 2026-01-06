@@ -241,14 +241,30 @@ server.port=8080
 # Database
 spring.datasource.url=jdbc:h2:mem:taskdb
 
-# JWT
-app.jwt.secret=mySecretKeyForJWTTokenGenerationAndValidation12345678
+# JWT (IMPORTANT: Set APP_JWT_SECRET environment variable in production!)
+app.jwt.secret=${APP_JWT_SECRET:mySecretKeyForJWTTokenGenerationAndValidation12345678}
 app.jwt.expiration-ms=86400000  # 24 hours
 
 # H2 Console
 spring.h2.console.enabled=true
 spring.h2.console.path=/h2-console
 ```
+
+### Production Deployment
+
+**⚠️ IMPORTANT**: Before deploying to production:
+
+1. **Set a strong JWT secret**: 
+   ```bash
+   export APP_JWT_SECRET="your-strong-random-secret-key-here"
+   ```
+   Generate a secure secret using: `openssl rand -base64 64`
+
+2. **Disable H2 Console**: Set `spring.h2.console.enabled=false`
+
+3. **Use a production database** (PostgreSQL, MySQL, etc.) instead of H2
+
+4. **Review security settings** in `SecurityConfig.java` for your use case
 
 ## Security
 
