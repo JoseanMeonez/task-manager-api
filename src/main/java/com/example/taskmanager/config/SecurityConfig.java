@@ -45,6 +45,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
+        // CSRF protection is disabled because this is a stateless REST API using JWT tokens.
+        // CSRF protection is primarily needed for session-based authentication where the browser
+        // automatically sends credentials (cookies). With JWT, tokens are explicitly sent in
+        // headers and not automatically attached by the browser, making CSRF attacks ineffective.
+        // For production applications with session-based auth, enable CSRF protection.
         http.csrf().disable()
             .authorizeRequests()
                 .antMatchers("/api/auth/**").permitAll()
